@@ -128,7 +128,8 @@ const conventions = [
 
 export default function GettingStartedPage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
+    <main className="mx-auto max-w-5xl px-6 py-12">
+      <div className="max-w-3xl">
       <Badge variant="outline">Start here</Badge>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight">Getting started</h1>
       <p className="mt-4 text-lg text-muted-foreground">
@@ -356,6 +357,7 @@ export default function GettingStartedPage() {
           </Button>
         </div>
       </section>
+      </div>
     </main>
   );
 }

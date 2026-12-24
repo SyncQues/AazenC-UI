@@ -235,9 +235,11 @@ function useTokenValues(names: string[], deps: readonly unknown[]): TokenValues 
 function visitStyleRules(rules: CSSRuleList, visit: (rule: CSSStyleRule) => void): void {
   for (const rule of Array.from(rules)) {
     const nested = (rule as CSSRule & { cssRules?: CSSRuleList }).cssRules;
-    if (nested) {
+    // Modern CSSStyleRule objects always expose cssRules (often empty) for
+    // nested CSS. Recurse only when there are children, then still visit the
+    // rule itself so token declarations on :root[data-theme] are not skipped.
+    if (nested && nested.length > 0) {
       visitStyleRules(nested, visit);
-      continue;
     }
     const selector = (rule as CSSStyleRule).selectorText;
     const style = (rule as CSSStyleRule).style;
