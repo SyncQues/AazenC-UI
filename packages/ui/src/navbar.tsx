@@ -9,7 +9,7 @@ import {
   navbarIndicatorClass,
   navbarLinksVariants,
   navbarLinkClass,
-  navbarRowClass,
+  navbarRowVariants,
   navbarVariants,
   type NavbarVariant,
 } from "./navbar-variants";
@@ -45,7 +45,7 @@ function Navbar({ children, variant = "bar", className, ...props }: NavbarProps)
       {...props}
     >
       <NavbarVariantContext.Provider value={variant}>
-        <div className={navbarRowClass}>{children}</div>
+        <div className={navbarRowVariants({ variant })}>{children}</div>
       </NavbarVariantContext.Provider>
     </header>
   );
